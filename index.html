@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مقياس التميز الرقمي - مختبر الحاسوب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --gold: #D4AF37; 
+            --pink-vibrant: #ad1457; /* زهري غامق للنجوم */
+            --pink-soft: #fce4ec;
+            --emerald: #004d40;
+            --pure-white: #ffffff;
+        }
+
+        body { 
+            margin: 0; padding: 0; background-color: var(--pure-white);
+            font-family: 'Cairo', sans-serif; overflow: hidden; height: 100vh;
+        }
+
+        /* فضاء الرموز الرياضية السابحة */
+        #math-space {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #ffffff 0%, #fce4ec 100%);
+            z-index: -1; overflow: hidden;
+        }
+
+        .math-star {
+            position: absolute; color: var(--pink-vibrant); font-weight: bold;
+            opacity: 0.6; pointer-events: none; animation: travel 10s linear infinite;
+        }
+        @keyframes travel {
+            from { transform: translateZ(0) scale(0.5); top: 50%; left: 50%; opacity: 0; }
+            to { transform: translate(var(--tx), var(--ty)) scale(2); opacity: 0.8; }
+        }
+
+        .container { 
+            width: 90%; max-width: 750px; margin: 5vh auto; 
+            background: rgba(255, 255, 255, 0.9); border-radius: 30px; padding: 30px;
+            box-shadow: 0 20px 50px rgba(173, 20, 87, 0.1);
+            border: 2px solid var(--pink-soft); position: relative; z-index: 10;
+            animation: floating 4s ease-in-out infinite;
+        }
+        @keyframes floating { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .logo-box img { 
+            width: 100px; border-radius: 50%; border: 3px solid var(--gold);
+            animation: rotateY 6s linear infinite; display: block; margin: 0 auto 15px;
+        }
+        @keyframes rotateY { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+
+        input { 
+            padding: 10px; border-radius: 10px; border: 1.5px solid var(--pink-soft); 
+            text-align: center; margin: 5px; font-family: 'Cairo';
+        }
+
+        .btn-main { 
+            background: var(--pink-vibrant); color: white; border: none;
+            padding: 12px 30px; border-radius: 25px; cursor: pointer; font-weight: bold;
+        }
+
+        .opt-btn { 
+            width: 100%; padding: 12px; margin: 5px 0; border-radius: 10px;
+            border: 1.5px solid var(--pink-soft); background: white; cursor: pointer;
+            font-size: 14pt; transition: 0.3s;
+        }
+        .opt-btn:hover { background: var(--pink-vibrant); color: white; }
+
+        /* سجل المعلم السري */
+        #teacher-panel {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: white; z-index: 1000; padding: 40px; overflow-y: auto; font-family: 'Amiri';
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background: var(--emerald); color: var(--gold); }
+
+        @media print { .no-print { display: none; } #teacher-panel { display: block !important; } }
+    </style>
+</head>
+<body>
+
+<div id="math-space"></div>
+
+<div class="container no-print">
+    <div class="logo-box"><img src="https://i.ibb.co/7dPVZDmS/IMG-20260219-WA0000.jpg"></div>
+    
+    <div id="screen-start">
+        <h1 style="text-align:center; color: var(--emerald);">مقياس القدرة الرياضية</h1>
+        <p style="text-align:center; font-family:'Amiri'; font-size:14pt;">"أهلاً بك في فضاء المبدعين.. انطلق ودع عقلك يسبح بين النجوم"</p>
+        <center>
+            <input type="text" id="sName" placeholder="الاسم الرباعي" style="width:80%"><br>
+            <input type="text" id="sSec" placeholder="الشعبة" style="width:30%">
+            <input type="text" value="الصف التاسع" readonly style="width:30%"><br><br>
+            <button class="btn-main" onclick="start()">بدء الاختبار</button>
+            <p onclick="adminAccess()" style="font-size: 9pt; cursor:pointer; margin-top:20px; color:#ccc;">لوحة المعلم</p>
+        </center>
+    </div>
+
+    <div id="screen-quiz" style="display:none;">
+        <div id="q-text" style="font-size: 16pt; text-align: center; font-weight: bold; margin-bottom: 20px;"></div>
+        <div id="options-area"></div>
+    </div>
+
+    <div id="screen-end" style="display:none; text-align: center;">
+        <h2 style="color:var(--pink-vibrant);">شكراً لك يا مبدع!</h2>
+        <p>تم حفظ نتيجتك وتوصياتك البرمجية في السجل المركزي للمختبر.</p>
+        <button class="btn-main" onclick="location.reload()">طالب جديد</button>
+    </div>
+</div>
+
+<div id="teacher-panel">
+    <button onclick="document.getElementById('teacher-panel').style.display='none'" class="btn-main">إغلاق اللوحة</button>
+    <center>
+        <h1 style="color:var(--emerald)">سجل نتائج طلاب التميز - إشراف: صفاء المصري</h1>
+        <p>المرشدة الأكاديمية: دعاء بلعاوي</p>
+    </center>
+    <table id="resultsTable">
+        <thead>
+            <tr>
+                <th>اسم الطالب</th><th>الشعبة</th><th>النسبة</th><th>التشخيص</th><th>التوصية</th><th>التاريخ</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+    <center><button class="btn-main" style="margin-top:20px" onclick="window.print()">طباعة السجل الشامل</button></center>
+</div>
+
+<script>
+    // توليد رموز رياضية سابحة
+    const space = document.getElementById('math-space');
+    const symbols = ['π', '∑', '∞', '√x', '∫', 'Δ', '≈', '≠', 'x²', 'sin'];
+    for(let i=0; i<40; i++) {
+        let span = document.createElement('span');
+        span.className = 'math-star';
+        span.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+        span.style.setProperty('--tx', (Math.random()*1000 - 500)+'px');
+        span.style.setProperty('--ty', (Math.random()*1000 - 500)+'px');
+        span.style.left = '50%'; span.style.top = '50%';
+        span.style.animationDelay = (Math.random()*10)+'s';
+        space.appendChild(span);
+    }
+
+    const qs = ["أكتشف القاعدة الرياضية للأنماط المعقدة بسرعة.", "أطبق القوانين الرياضية في مواقف حياتية جديدة.", "أربط بين الجبر والهندسة في حل المسألة الواحد.", "أستنتج علاقات رياضية لم تذكر في المعطيات.", "أبسط المسائل الطويلة إلى خطوات منطقية متسلسلة.", "أتبع تسلسلاً ذهنياً منظماً للوصول إلى المطلوب.", "أميز بسهولة بين المعطيات الضرورية والمشتتات.", "أقدم تبريراً منطقياً لكل خطوة حسابية.", "أستخدم لغة الرموز بدقة عالية في صياغة الحل.", "أنتقد الحلول الرياضية غير المنطقية وأحدد الخلل.", "أستخدم الاستنتاج الرياضي للوصول لنتائج دقيقة.", "أقيم صحة الفرضيات الرياضية قبل اعتماد الحل.", "أحل المسألة بأكثر من طريقة (رسم، جبر، تخمين).", "أغير استراتيجية الحل إذا كانت غير مجدية.", "أستمتع بحل المسائل المفتوحة التي تتطلب إبداعاً.", "أتوقع الناتج التقريبي للمسألة قبل البدء بالحساب.", "أعدل تفكيري بمرونة عند ظهور معطى جديد.", "أفكر عكسياً من المطلوب للوصول إلى المعطيات.", "أتحقق من صحة النتائج عبر عكس خطوات الحل.", "أدرك العمليات التبادلية ببراعة.", "أحول النص اللفظي إلى تمثيل رياضي دقيق.", "أصل للحل بأقصر الطرق الممكنة وأقل جهد.", "أمتلك حساً رياضياً لكشف الخطأ فوراً.", "أحذف الخطوات الروتينية لتوفير الوقت الذهني.", "أعالج المعلومات الرمزية والعددية بسرعة فائقة."];
+
+    let current = 0; let score = 0;
+
+    function start() {
+        if(!document.getElementById('sName').value) return alert("سجل اسمك أولاً");
+        document.getElementById('screen-start').style.display = 'none';
+        document.getElementById('screen-quiz').style.display = 'block';
+        showQ();
+    }
+
+    function showQ() {
+        document.getElementById('q-text').innerText = (current+1) + ". " + qs[current];
+        const opts = document.getElementById('options-area');
+        opts.innerHTML = `
+            <button class="opt-btn" onclick="ans(4)">دائماً</button>
+            <button class="opt-btn" onclick="ans(3)">غالباً</button>
+            <button class="opt-btn" onclick="ans(2)">أحياناً</button>
+            <button class="opt-btn" onclick="ans(1)">نادراً</button>
+        `;
+    }
+
+    function ans(p) {
+        score += p; current++;
+        if(current < qs.length) showQ();
+        else finish();
+    }
+
+    function finish() {
+        const name = document.getElementById('sName').value;
+        const sec = document.getElementById('sSec').value;
+        const perc = score; // النسبة من 100
+        let level = perc >= 86 ? "موهبة فائقة" : (perc >= 71 ? "قدرة مرتفعة" : "قدرة واعدة");
+        let rec = perc >= 86 ? "أولمبياد الرياضيات" : (perc >= 71 ? "نادي المنطق" : "تعزيز مهارات");
+
+        // حفظ في ذاكرة الحاسوب (localStorage)
+        let results = JSON.parse(localStorage.getItem('lab_results') || '[]');
+        results.push({name, sec, perc, level, rec, date: new Date().toLocaleDateString()});
+        localStorage.setItem('lab_results', JSON.stringify(results));
+
+        document.getElementById('screen-quiz').style.display = 'none';
+        document.getElementById('screen-end').style.display = 'block';
+    }
+
+    function adminAccess() {
+        let pass = prompt("ادخلي الرمز السري للمعلمة:");
+        if(pass === "2026") {
+            const results = JSON.parse(localStorage.getItem('lab_results') || '[]');
+            const body = document.getElementById('tableBody');
+            body.innerHTML = results.map(r => `
+                <tr>
+                    <td>${r.name}</td><td>${r.sec}</td><td>${r.perc}%</td>
+                    <td>${r.level}</td><td>${r.rec}</td><td>${r.date}</td>
+                </tr>
+            `).join('');
+            document.getElementById('teacher-panel').style.display = 'block';
+        } else {
+            alert("عذراً، الرمز غير صحيح");
+        }
+    }
+</script>
+</body>
+</html>
